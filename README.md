@@ -35,3 +35,5 @@ If activation is blocked: `Set-ExecutionPolicy -Scope Process RemoteSigned`. Tes
     python scripts\send_reminders.py   # run daily, or use the button under AI management
 
 "Vehicle ready" is sent by an admin with the button on a completed appointment.
+admin@example.com
+Demo@12345
