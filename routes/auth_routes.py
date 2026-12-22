@@ -7,6 +7,9 @@ from forms import LoginForm, RegisterForm
 from models import User
 bp = Blueprint("auth", __name__)
 
+def home(user):
+    return url_for("admin.dashboard" if user.role == "admin" else "customer.dashboard")
+
 def safe_next(target):
     if not target or not target.startswith("/") or target.startswith("//") or "\\" in target:
         return None
@@ -15,7 +18,7 @@ def safe_next(target):
 @bp.route("/register", methods=["GET", "POST"])
 def register():
     if current_user.is_authenticated:
-        return redirect(url_for("customer.dashboard"))
+        return redirect(home(current_user))
     form = RegisterForm()
     if form.validate_on_submit():
         user = User(full_name=form.full_name.data, email=form.email.data.lower(),
@@ -34,7 +37,7 @@ def register():
 @bp.route("/login", methods=["GET", "POST"])
 def login():
     if current_user.is_authenticated:
-        return redirect(url_for("customer.dashboard"))
+        return redirect(home(current_user))
     form = LoginForm()
     if form.validate_on_submit():
         user = User.query.filter_by(email=form.email.data.lower()).first()
@@ -42,7 +45,7 @@ def login():
             session.clear()
             session.permanent = True
             login_user(user)
-            return redirect(safe_next(request.args.get("next")) or url_for("customer.dashboard"))
+            return redirect(safe_next(request.args.get("next")) or home(user))
         flash("Email or password is incorrect.", "danger")
     return render_template("auth/login.html", form=form)
 

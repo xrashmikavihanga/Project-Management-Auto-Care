@@ -3,7 +3,8 @@ from flask import Blueprint, render_template, request, redirect, url_for, flash,
 from flask_login import current_user
 from sqlalchemy.exc import IntegrityError, OperationalError
 from extensions import db
-from models import Vehicle, ServicePackage, ServiceCenter, TimeSlot, Appointment, ServiceUpdate, Notification
+from models import Vehicle, ServicePackage, ServiceCenter, TimeSlot, Appointment, ServiceUpdate
+from services.notification_service import notify
 from routes.customer_routes import customer_required
 bp = Blueprint("booking", __name__)
 MAX_DAYS, CANCEL_HOURS = 60, 24  # configurable booking rules; times are server local time
@@ -113,7 +114,7 @@ def cancel(appointment_id):
     a = Appointment.query.filter_by(id=appointment_id, user_id=user_id).with_for_update().first_or_404()
     if can_cancel(a):
         a.status, a.active_slot_id = "Cancelled", None
-        db.session.add(Notification(user_id=user_id, message=f"Booking #{a.id} was cancelled."))
+        notify(user_id, f"Booking #{a.id} was cancelled.", appointment_id=a.id)
         db.session.commit()
         flash("Booking cancelled.", "success")
     else:

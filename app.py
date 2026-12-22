@@ -21,9 +21,15 @@ def create_app(overrides=None):
     from routes.booking_routes import bp as booking
     app.register_blueprint(services)
     app.register_blueprint(booking)
+    from routes.admin_routes import bp as admin
+    app.register_blueprint(admin)
+    from routes.notification_routes import bp as notifications
+    from routes.vehicle_routes import bp as vehicles
+    app.register_blueprint(notifications)
+    app.register_blueprint(vehicles)
     app.register_blueprint(auth)
     app.register_blueprint(customer)
-    for code, text in ((403, "You don't have access to this page."), (404, "Page not found."), (500, "Something went wrong.")):
+    for code, text in ((400, "The request expired or was invalid. Go back, refresh and try again."), (403, "You don't have access to this page."), (404, "Page not found."), (500, "Something went wrong.")):
         def handler(e, code=code, text=text):
             if code == 500:
                 db.session.rollback()

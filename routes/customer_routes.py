@@ -5,7 +5,7 @@ from flask_login import login_required, login_user, current_user
 from sqlalchemy.exc import IntegrityError
 from extensions import db
 from forms import ProfileForm
-from models import Vehicle, Appointment, TimeSlot, Recommendation, Notification
+from models import Vehicle, Appointment, TimeSlot, Recommendation
 bp = Blueprint("customer", __name__)
 
 def customer_required(view):
@@ -16,14 +16,6 @@ def customer_required(view):
             abort(403)
         return view(*args, **kwargs)
     return wrapped
-
-@bp.app_context_processor
-def notifications():
-    if not current_user.is_authenticated:
-        return {}
-    mine = Notification.query.filter_by(user_id=current_user.id)
-    return {"unread_count": mine.filter_by(is_read=False).count(),
-            "latest_notifications": mine.order_by(Notification.created_at.desc()).limit(5).all()}
 
 @bp.get("/")
 @customer_required

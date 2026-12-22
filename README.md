@@ -28,3 +28,10 @@ If activation is blocked: `Set-ExecutionPolicy -Scope Process RemoteSigned`. Tes
 4. Admin interface and Plotly charts.
 5. AI engine (rules plus decision tree, synthetic data).
 6. Scrum documents and viva outline.
+
+## Upgrading and reminders
+    python -m pip install -r requirements.txt
+    python scripts\upgrade_db.py       # adds notification columns, keeps data
+    python scripts\send_reminders.py   # run daily, or use the button under AI management
+
+"Vehicle ready" is sent by an admin with the button on a completed appointment.
