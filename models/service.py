@@ -14,3 +14,4 @@ class ServiceRule(Base):
     __tablename__ = "service_rules"
     package_id = ref("service_packages", unique=True)
     interval_km, interval_months = C(I, nullable=False), C(I, nullable=False)
+    package = db.relationship("ServicePackage", backref=db.backref("rule", uselist=False, passive_deletes="all"))

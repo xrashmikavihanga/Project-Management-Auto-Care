@@ -6,3 +6,5 @@ class Recommendation(Base):
     priority = C(db.Enum("Low", "Medium", "High"), nullable=False)
     reason = C(db.Text, nullable=False)
     confidence = C(db.Float)
+    vehicle = rel("Vehicle", "recommendations")
+    package = rel("ServicePackage", "recommendations")
