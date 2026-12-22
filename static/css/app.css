@@ -1,0 +1,5 @@
+:root{--navy:#0b1f3a;--blue:#1d5fd1;--amber:#f2a900}
+body{background:#f4f7fb;color:var(--navy)}
+.topbar{background:var(--navy);border-bottom:3px solid var(--amber)}
+.btn-primary{--bs-btn-bg:var(--blue);--bs-btn-border-color:var(--blue)}
+.auth{max-width:30rem}.stat{border-top:3px solid var(--blue)}

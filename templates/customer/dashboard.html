@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h1 class="h3 mb-4">Welcome, {{ current_user.full_name }}</h1>
+<div class="row g-3">{% for label, icon, value in stats %}<div class="col-6 col-lg-3"><div class="card card-body stat"><i class="bi bi-{{ icon }} fs-4"></i><div class="display-6">{{ value }}</div>{{ label }}</div></div>{% endfor %}</div>{% endblock %}
