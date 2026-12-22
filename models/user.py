@@ -12,11 +12,6 @@ class User(UserMixin, Base):
     role = C(db.Enum("customer", "admin"), default="customer", nullable=False)
     def set_password(self, p): self.password_hash = generate_password_hash(p)
     def check_password(self, p): return check_password_hash(self.password_hash, p)
-    def get_id(self):
-        # A password change alters this value and ends other sessions.
-        return f"{self.id}:{self.password_hash[-16:]}"
 @login_manager.user_loader
-def load_user(value):
-    uid, _, _ = value.partition(":")
-    user = db.session.get(User, int(uid)) if uid.isdigit() else None
-    return user if user and user.get_id() == value else None
+def load_user(uid):
+    return db.session.get(User, int(uid))

@@ -1,3 +1,0 @@
-<aside class="offcanvas-lg offcanvas-start sidebar" tabindex="-1" id="sidebar" aria-label="Customer menu">
-<div class="offcanvas-header"><strong>Menu</strong><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close"></button></div>
-<nav class="nav flex-column p-3 w-100">{% for endpoint, label, icon in [('customer.dashboard','Dashboard','speedometer2'), ('recommendations.index','Recommendations','stars'), ('customer.profile','My profile','person')] %}<a class="nav-link {{ 'active' if request.endpoint == endpoint }}" href="{{ url_for(endpoint) }}"><i class="bi bi-{{ icon }} me-2"></i>{{ label }}</a>{% endfor %}</nav></aside>

@@ -12,11 +12,8 @@ def create_app(overrides=None):
     for ext in (db, login_manager, csrf):
         ext.init_app(app)
     login_manager.login_view = "auth.login"
-    login_manager.session_protection = "strong"
     from routes.auth_routes import bp as auth
     from routes.customer_routes import bp as customer
-    from routes.recommendation_routes import bp as recommendations
-    app.register_blueprint(recommendations)
     app.register_blueprint(auth)
     app.register_blueprint(customer)
     for code, text in ((403, "You don't have access to this page."), (404, "Page not found."), (500, "Something went wrong.")):

@@ -16,8 +16,7 @@ with create_app().app_context():
         ("Air Filter Replacement", 3500, 20, 15000, 12), ("Tire Rotation", 3000, 30, 10000, 6),
         ("Brake Inspection", 4000, 45, 10000, 12), ("Battery Inspection", 1500, 20, 10000, 12),
         ("Full Vehicle Inspection", 12000, 120, 20000, 12), ("Engine Tune-Up", 15000, 120, 30000, 24),
-        ("Transmission Inspection", 6000, 60, 40000, 24), ("Coolant Replacement", 5000, 45, 40000, 24),
-        ("Coolant Inspection", 1500, 20, 20000, 12)]
+        ("Transmission Inspection", 6000, 60, 40000, 24), ("Coolant Replacement", 5000, 45, 40000, 24)]
     for name, price, mins, km, months in packages:
         package = ServicePackage.query.filter_by(name=name).first()
         if not package:
