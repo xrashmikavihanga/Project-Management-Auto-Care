@@ -1,25 +1,16 @@
 # AutoCare AI
-## Setup (Windows PowerShell)
-Needs Python 3 and a running MySQL 8 server. In MySQL Workbench (as root), with your own password:
+## Setup
+    python -m venv venv
+    source venv/bin/activate        # Windows: venv\Scripts\activate
+    pip install -r requirements.txt
+    mysql -u root -p -e "CREATE DATABASE autocare_ai CHARACTER SET utf8mb4;"
+    cp .env.example .env            # Windows: copy .env.example .env ; then edit it
+    python scripts/init_db.py
+    python scripts/seed_data.py     # creates your admin account and demo packages
+    python app.py                   # http://127.0.0.1:5000
+    python -m pytest                # tests use in-memory SQLite
 
-    CREATE DATABASE autocare_ai CHARACTER SET utf8mb4;
-    CREATE USER 'autocare'@'localhost' IDENTIFIED BY 'your-password';
-    GRANT ALL PRIVILEGES ON autocare_ai.* TO 'autocare'@'localhost';
-
-Then, in the project folder:
-
-    py -m venv venv
-    .\venv\Scripts\Activate.ps1
-    python -m pip install -r requirements.txt
-    Copy-Item .env.example .env
-    python -c "import secrets; print(secrets.token_hex(32))"
-    notepad .env                     # paste that key and set DB_PASSWORD
-    python scripts\init_db.py
-    python scripts\seed_data.py
-    python scripts\check_db.py
-    python app.py                    # http://127.0.0.1:5000
-
-If activation is blocked: `Set-ExecutionPolicy -Scope Process RemoteSigned`. Tests: `python -m pytest`.
+Demo prices are placeholders.
 
 ## Phases
 1. Done: app factory, 10 database models, registration, login, logout, dashboard counts.

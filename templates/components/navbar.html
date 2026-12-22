@@ -1,2 +1,0 @@
-<nav class="navbar navbar-dark topbar px-3"><span class="navbar-brand"><i class="bi bi-wrench-adjustable"></i> AutoCare AI</span>
-{% if current_user.is_authenticated %}<form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-outline-light btn-sm">Log out</button></form>{% endif %}</nav>

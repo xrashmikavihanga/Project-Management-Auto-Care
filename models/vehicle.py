@@ -9,7 +9,6 @@ class Vehicle(Base):
     category = C(S(30), nullable=False)
     driving_pattern = C(db.Enum("City", "Highway", "Mixed"), nullable=False)
     is_active = C(db.Boolean, default=True, nullable=False)
-    owner = rel("User", "vehicles")
 class ServiceRecord(Base):
     __tablename__ = "service_records"
     vehicle_id, package_id, center_id = ref("vehicles"), ref("service_packages"), ref("service_centers")
@@ -17,6 +16,3 @@ class ServiceRecord(Base):
     mileage = C(I, nullable=False)
     cost = C(db.Numeric(10, 2), nullable=False)
     notes = C(db.Text)
-    vehicle = rel("Vehicle", "service_records")
-    package = rel("ServicePackage", "service_records")
-    center = rel("ServiceCenter", "service_records")

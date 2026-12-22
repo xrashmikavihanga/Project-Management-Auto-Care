@@ -8,7 +8,7 @@ def create_app(overrides=None):
     app.config.from_object(Config)
     app.config.update(overrides or {})
     if not app.config["SECRET_KEY"] or not app.config["SQLALCHEMY_DATABASE_URI"]:
-        raise RuntimeError("Set SECRET_KEY and the DB_ settings in .env")
+        raise RuntimeError("Set SECRET_KEY and DATABASE_URL in .env")
     for ext in (db, login_manager, csrf):
         ext.init_app(app)
     login_manager.login_view = "auth.login"
