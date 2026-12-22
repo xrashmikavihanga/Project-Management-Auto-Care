@@ -37,3 +37,4 @@ If activation is blocked: `Set-ExecutionPolicy -Scope Process RemoteSigned`. Tes
 "Vehicle ready" is sent by an admin with the button on a completed appointment.
 admin@example.com
 Demo@12345
+
